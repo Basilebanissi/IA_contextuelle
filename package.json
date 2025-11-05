@@ -4,7 +4,9 @@
   "description": "A contextual AI build to answer questions related to Burkina Faso contexts.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
   },
   "type": "module",
   "keywords": [
@@ -24,5 +26,8 @@
     "express": "^5.1.0",
     "ollama": "^0.6.2",
     "pdf-parser": "^1.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }
