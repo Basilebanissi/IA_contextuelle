@@ -1,0 +1,20 @@
+{
+  "name": "contextualai",
+  "version": "1.0.0",
+  "description": "A contextual AI build to answer questions related to Burkina Faso contexts.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "AI",
+    "contextual",
+    "contextuelle",
+    "RAG",
+    "LLM",
+    "model",
+    "embeding"
+  ],
+  "author": "Equipe 7",
+  "license": "ISC"
+}
