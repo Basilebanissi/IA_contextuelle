@@ -17,7 +17,7 @@ const storeVectors = async (chunks, metadata = {}, collectionName) => {
         await collection.add({
             ids: ids,
             embeddings: embeddings,
-            metadatas: Array(chunks.length).fill(metadata),
+            metadatas: chunks.map(() => metadata),
             documents: chunks
         });
         console.log("Vectors stored successfully in ChromaDB.");

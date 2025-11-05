@@ -3,42 +3,24 @@ import { chunkText } from "./utils/chunk.js";
 import { ChromaClient } from "chromadb";
 import { getEmbedding } from "./scripts/embeding.js";
 import { storeVectors } from "./scripts/storeVectors.js";
+import { retrieve } from "./scripts/query.js";
+import { generateAnswerWithContext } from "./scripts/generateAnswerWithContext.js";
+const fs = "./data/Procedure_administrative_pour_payer_la_CFE.pdf";
 
-const chunks = [
-    "This is the first chunk of text.",
-    "This is the second chunk of text."
-];
+/*const text = await extractTextFromPDF(fs);
+console.log("Extracted Text:", text.substring(0, 500)); // Affiche les 500 premiers caractères pour vérification   
+const chunks = chunkText(text, 100, 10);
+console.log("Text Chunks:", chunks[0]); // Affiche les 2 premiers chunks pour vérification
+const metadata = { source: fs };
+const collectionName = "documents";
+await storeVectors(chunks, metadata, collectionName);*/
 
-const metadata = {
-    source: "doc_cadre.pdf",
-    page : 1,
-    author: "John Doe"
-};
-
-/*(async ()=>{
-    try{
-        const ids = [];
-        const embeddings = [];
-        const client = new ChromaClient();
-        for(let i = 0; i < chunks.length; i++){
-            const embedding = await getEmbedding(chunks[i]);
-            ids.push(`chunk${i}`);
-            embeddings.push(embedding.flat());
-        }
-    //console.log("Successfully created embeddings",embeddings);
-        const collection = await client.getOrCreateCollection({name: "contextualaicollection"});
-        await collection.add({
-            ids : ids,
-            embeddings : embeddings,
-            metadatas : embeddings.map(()=>metadata),
-            documents : chunks,
-        })
-        console.log("Successfully stored vectors into chromaDB.")
-        }catch(e){
-            console.log(e)
-            throw e;
-        }
-})()*/
-
-await storeVectors(chunks, metadata, "docs");
-
+const queryText = "Comment payer la CFE ?";
+const queryEmbeddingResponse = await getEmbedding(queryText);
+const queryEmbedding = queryEmbeddingResponse.flat();
+const collectionName = "documents";
+const results = await retrieve([queryEmbedding], collectionName, 3);
+console.log("Query Results:", results);
+//const contextChunks = results.map(result => ({ text: result.text, metadata: result.metadata }));
+const answer = await generateAnswerWithContext(queryText, results);
+console.log("Generated Answer:", answer);
